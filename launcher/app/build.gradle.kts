@@ -67,4 +67,6 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     // QR and barcode scanner (Google's code scanner: no camera permission, uses Play services)
     implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
+    // The scanner brings an old Fragment; 1.3.0+ is needed for registerForActivityResult.
+    implementation("androidx.fragment:fragment-ktx:1.8.5")
 }
