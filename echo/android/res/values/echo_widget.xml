@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="echo_widget_label">ECHO shortcuts</string>
+    <string name="echo_widget_description">Open ECHO chat or start one voice prompt.</string>
+    <string name="echo_widget_brand">Aevora ECHO</string>
+    <string name="echo_widget_chat">Open chat</string>
+    <string name="echo_widget_talk">Talk</string>
+</resources>

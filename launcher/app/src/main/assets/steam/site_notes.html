@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Site photo notes</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#16202e;--dim:#5d6b80;--acc:#2f6feb;--line:#e3e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1422;--card:#172036;--text:#eef2fa;--dim:#9aa7bd;--acc:#5b9cff;--line:#24304a}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);padding:16px;max-width:900px;margin:auto}
+h1{font-size:24px;margin:4px 0 2px}p.sub{color:var(--dim);margin:0 0 14px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:13px;color:var(--dim);margin:8px 0 4px}
+input,select,textarea{width:100%;font-size:17px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.o{background:var(--bg);border-radius:12px;padding:10px 12px}.o b{display:block;font-size:20px}.o span{font-size:12px;color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 4px;text-align:right;border-bottom:1px solid var(--line)}th{color:var(--dim);font-weight:600}
+button{font-size:15px;padding:10px 16px;border-radius:22px;border:0;background:var(--acc);color:#fff;font-weight:600}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}
+.note{font-size:12px;color:var(--dim)}</style>
+<style>.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.thumbs img{width:110px;height:110px;object-fit:cover;border-radius:12px}
+.n{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.n h3{margin:0;font-size:16px}.n .when{font-size:12px;color:var(--dim)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}@media print{.noprint{display:none}body{background:#fff;color:#000}}</style></head><body>
+<h1>Site photo notes</h1><p class="sub">Photos and notes for each job, kept on this tablet. Photos are also saved in Pictures › Aevora Site Notes.</p>
+<div class="card noprint"><h2>New note</h2>
+<label>Site / job</label><input id="site" placeholder="e.g. Hospital boiler house · Job 2041">
+<label>Note</label><textarea id="text" rows="4" placeholder="What you found, readings, parts needed"></textarea>
+<div class="bar"><label style="margin:0"><button class="ghost" onclick="pick.click()">📷 Add photos</button></label>
+<input id="pick" type="file" accept="image/*" multiple style="display:none"><button onclick="save()">Save note</button></div>
+<div class="thumbs" id="draft"></div></div>
+<div class="card"><div class="bar noprint"><input id="find" placeholder="Search notes" style="flex:1"></div><div id="list"></div></div>
+<script>
+let draft=[];const DB='aevora-site-notes';
+function db(){return new Promise((ok,no)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('notes',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function all(){const d=await db();return new Promise(ok=>{const q=d.transaction('notes').objectStore('notes').getAll();q.onsuccess=()=>ok(q.result.sort((a,b)=>b.id-a.id))})}
+async function put(n){const d=await db();return new Promise(ok=>{const t=d.transaction('notes','readwrite');t.objectStore('notes').put(n);t.oncomplete=ok})}
+async function del(id){if(!confirm('Delete this note?'))return;const d=await db();const t=d.transaction('notes','readwrite');t.objectStore('notes').delete(id);t.oncomplete=show}
+function shrink(file){return new Promise(ok=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1280/Math.max(img.width,img.height));const c=document.createElement('canvas');
+ c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',0.8))};img.src=URL.createObjectURL(file)})}
+pick.onchange=async()=>{for(const f of pick.files)draft.push(await shrink(f));pick.value='';draw()};
+function draw(){document.getElementById('draft').innerHTML=draft.map(s=>`<img src="${s}">`).join('')}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function save(){if(!site.value.trim()&&!text.value.trim()&&!draft.length)return;await put({id:Date.now(),site:site.value.trim(),text:text.value.trim(),photos:draft});
+ text.value='';draft=[];draw();show()}
+async function show(){const f=find.value.toLowerCase();const ns=(await all()).filter(n=>!f||(n.site+' '+n.text).toLowerCase().includes(f));
+ list.innerHTML=ns.length?ns.map(n=>`<div class="n"><h3>${esc(n.site||'Note')}</h3><div class="when">${new Date(n.id).toLocaleString('en-GB')}</div>
+ <p style="white-space:pre-wrap">${esc(n.text)}</p><div class="thumbs">${n.photos.map(s=>`<img src="${s}">`).join('')}</div>
+ <div class="bar noprint"><button class="ghost" onclick="del(${n.id})">Delete</button></div></div>`).join(''):'<p class="note">No notes yet.</p>'}
+find.oninput=show;show();
+</script></body></html>

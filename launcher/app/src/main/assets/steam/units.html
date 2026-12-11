@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Unit converter</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#16202e;--dim:#5d6b80;--acc:#2f6feb;--line:#e3e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1422;--card:#172036;--text:#eef2fa;--dim:#9aa7bd;--acc:#5b9cff;--line:#24304a}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);padding:16px;max-width:900px;margin:auto}
+h1{font-size:24px;margin:4px 0 2px}p.sub{color:var(--dim);margin:0 0 14px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}label{display:block;font-size:13px;color:var(--dim);margin:8px 0 4px}
+input,select,textarea{width:100%;font-size:17px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.o{background:var(--bg);border-radius:12px;padding:10px 12px}.o b{display:block;font-size:20px}.o span{font-size:12px;color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 4px;text-align:right;border-bottom:1px solid var(--line)}th{color:var(--dim);font-weight:600}
+button{font-size:15px;padding:10px 16px;border-radius:22px;border:0;background:var(--acc);color:#fff;font-weight:600}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}
+.note{font-size:12px;color:var(--dim)}</style></head><body>
+<h1>Unit converter</h1><p class="sub">Pressure, temperature, flow, power, energy, length, torque. Offline.</p>
+<div class="card"><div class="row"><div><label>Quantity</label><select id="q"></select></div>
+<div><label>Value</label><input id="v" type="number" value="1" inputmode="decimal"></div><div><label>From</label><select id="f"></select></div></div>
+<div class="out" id="res"></div></div>
+<script>
+const U={
+ 'Pressure':{'bar':1e5,'mbar':100,'Pa':1,'kPa':1e3,'MPa':1e6,'psi':6894.757,'inH₂O':249.089,'mmH₂O':9.80665,'mmHg':133.322,'atm':101325,'kg/cm²':98066.5},
+ 'Temperature':null,
+ 'Mass flow':{'kg/h':1,'kg/s':3600,'t/h':1000,'lb/h':0.4535924},
+ 'Volume flow':{'m³/h':1,'L/s':3.6,'L/min':0.06,'US gpm':0.2271247,'UK gpm':0.2727655,'cfm':1.699011},
+ 'Power':{'kW':1,'W':0.001,'MW':1000,'BTU/h':0.000293071,'hp':0.7457,'boiler hp':9.8095,'kcal/h':0.001163},
+ 'Energy':{'kWh':1,'MJ':0.2777778,'kJ':0.0002777778,'BTU':0.000293071,'therm':29.3071,'kcal':0.001163},
+ 'Length':{'mm':1,'cm':10,'m':1000,'in':25.4,'ft':304.8},
+ 'Torque':{'N·m':1,'lbf·ft':1.355818,'lbf·in':0.1129848,'kgf·m':9.80665},
+ 'Volume':{'L':1,'m³':1000,'US gal':3.785412,'UK gal':4.54609,'ft³':28.31685}};
+const T={'°C':[x=>x,x=>x],'°F':[x=>(x-32)*5/9,x=>x*9/5+32],'K':[x=>x-273.15,x=>x+273.15]};
+const qs=document.getElementById('q'),fs=document.getElementById('f'),vs=document.getElementById('v'),res=document.getElementById('res');
+Object.keys(U).forEach(k=>qs.add(new Option(k,k)));
+function units(){return U[qs.value]?Object.keys(U[qs.value]):Object.keys(T)}
+function fill(){fs.innerHTML='';units().forEach(u=>fs.add(new Option(u,u)));calc()}
+const fmt=x=>Math.abs(x)>=1e5||(Math.abs(x)<1e-3&&x!=0)?x.toExponential(4):(+x.toPrecision(6)).toString();
+function calc(){const v=+vs.value,f=fs.value;let h='';
+ if(U[qs.value]){const base=v*U[qs.value][f];for(const u of units())if(u!==f)h+=`<div class="o"><b>${fmt(base/U[qs.value][u])}</b><span>${u}</span></div>`}
+ else{const c=T[f][0](v);for(const u of units())if(u!==f)h+=`<div class="o"><b>${fmt(T[u][1](c))}</b><span>${u}</span></div>`}
+ res.innerHTML=h}
+qs.onchange=fill;fs.onchange=calc;vs.oninput=calc;fill();
+</script></body></html>

@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- For the in-app "update available" check against GitHub Releases -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Lets the launcher open the uninstall screen for an app -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
+    <!-- Only used by the Agenda widget, and only after you tap to allow it -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+
+    <!-- Town-level location for the weather widget, only after you tap to allow it -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- Alarm & timer buttons on the clock widget hand over to your Clock app -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <!-- "Set as phone / lock screen wallpaper" -->
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <!-- Swipe down on the home screen to open notifications -->
+    <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
+    <!-- Floating edge panel over other apps (only after you allow it) -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Brightness slider in the controls panel (only after you allow it) -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <!-- Offline warning -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- See every app that has a launcher icon -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- Icon packs from the Play Store -->
+        <intent><action android:name="org.adw.launcher.THEMES" /></intent>
+        <intent><action android:name="com.novalauncher.THEME" /></intent>
+        <intent><action android:name="com.gau.go.launcherex.theme" /></intent>
+        <intent><action android:name="com.anddoes.launcher.THEME" /></intent>
+        <intent><action android:name="com.teslacoilsw.launcher.THEME" /></intent>
+        <!-- Open web links, maps and the clock app -->
+        <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="https" /></intent>
+        <intent><action android:name="android.intent.action.SET_ALARM" /></intent>
+        <!-- Xiaomi Themes app -->
+        <package android:name="com.android.thememanager" />
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Aevora"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Ascend">
+
+        <!-- HOME + DEFAULT makes this a replacement home screen.
+             Once chosen as default, Android starts it on every boot
+             and returns to it whenever Home is pressed. -->
+        <activity
+            android:name=".MainActivity"
+            android:clearTaskOnLaunch="true"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:resumeWhilePausing="true"
+            android:screenOrientation="fullUser"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|density"
+            android:stateNotNeeded="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Receives Home Sockets' "Send to Aevora" setup (only Home Sockets sends this link) -->
+        <activity
+            android:name=".HomeLinkActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="aevora" android:host="homesockets" />
+            </intent-filter>
+        </activity>
+
+        <!-- Aevora Settings: its own window that stays in recent apps -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:label="Aevora Settings"
+            android:launchMode="singleTask"
+            android:taskAffinity="org.aevora.home.settings"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|density"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- The Tools and Controls sliders over other apps (opened by the edge handles) -->
+        <activity
+            android:name=".SliderActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:taskAffinity="org.aevora.home.slider"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|density"
+            android:theme="@style/Theme.Ascend.Float" />
+
+        <!-- Notifications and music controls in the Controls panel (you allow it once) -->
+        <service
+            android:name=".AevoraNotifications"
+            android:exported="true"
+            android:label="Aevora quick panel"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- Answers from Android's installer for in-app updates -->
+        <receiver android:name=".InstallResult" android:exported="false" />
+
+        <!-- Steam Toolkit: Dele's offline field-service web tools -->
+        <activity
+            android:name=".WebToolActivity"
+            android:exported="false"
+            android:label="Steam Toolkit"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:resizeableActivity="true"
+            android:taskAffinity="com.dele.ascend.steam"
+            android:theme="@style/Theme.Ascend.Tool" />
+
+        <!-- Engineering tools in their own window (split screen / floating) -->
+        <activity
+            android:name=".ToolActivity"
+            android:exported="false"
+            android:label="Aevora Tools"
+            android:resizeableActivity="true"
+            android:taskAffinity="com.dele.ascend.tools"
+            android:theme="@style/Theme.Ascend.Tool"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".FloatingToolActivity"
+            android:exported="false"
+            android:label="Aevora Tools"
+            android:excludeFromRecents="true"
+            android:taskAffinity="com.dele.ascend.float"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:theme="@style/Theme.Ascend.Float"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".FloatingWebToolActivity"
+            android:exported="false"
+            android:label="Steam Toolkit"
+            android:excludeFromRecents="true"
+            android:taskAffinity="com.dele.ascend.float"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:theme="@style/Theme.Ascend.Float" />
+
+        <service
+            android:name=".EdgePanelService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Edge panel: a small handle over other apps that opens tools and favourite apps" />
+        </service>
+
+        <!-- Double-tap to lock that keeps fingerprint unlock (you switch it on in Accessibility) -->
+        <service
+            android:name=".AscendAccess"
+            android:exported="false"
+            android:label="@string/access_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility" />
+        </service>
+
+        <!-- Only used for "Lock now" / double-tap to lock, after you allow it -->
+        <receiver
+            android:name=".AscendAdmin"
+            android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

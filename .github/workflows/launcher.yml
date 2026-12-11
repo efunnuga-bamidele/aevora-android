@@ -1,0 +1,45 @@
+name: Aevora launcher
+
+on:
+  push:
+    branches: [main]
+    paths: ["launcher/**", ".github/workflows/launcher.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: launcher
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Signing key (from repository secrets)
+        env:
+          KEYSTORE_B64: ${{ secrets.AEVORA_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/aevora-release.jks"
+            echo "ASCEND_KEYSTORE_PATH=$RUNNER_TEMP/aevora-release.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No AEVORA_KEYSTORE_B64 secret: this build is debug-signed and cannot update a release-signed install."
+          fi
+      - name: Build
+        env:
+          ASCEND_KEYSTORE_PASSWORD: ${{ secrets.AEVORA_KEYSTORE_PASSWORD }}
+          ASCEND_KEY_PASSWORD: ${{ secrets.AEVORA_KEY_PASSWORD }}
+          ASCEND_KEY_ALIAS: aevora
+        run: |
+          # Version = minutes since 2026, so every build is newer than the last (the in-app updater relies on it).
+          export ASCEND_BUILD=$(( ($(date +%s) - 1767225600) / 60 ))
+          ./gradlew --no-daemon assembleRelease
+          mkdir -p out && cp app/build/outputs/apk/release/*.apk "out/Aevora-1.0.$ASCEND_BUILD.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Aevora
+          path: launcher/out/*.apk

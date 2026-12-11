@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="access_label">Aevora screen lock</string>
+    <string name="access_description">Lets Aevora lock the screen when you double-tap the home screen, the same way the power button does, so fingerprint unlock keeps working. It does not read anything on your screen.</string>
+</resources>

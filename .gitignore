@@ -1,0 +1,7 @@
+build/
+.gradle/
+local.properties
+*.jks
+*.keystore
+__pycache__/
+echo/android/assets/companions/dele-*.png
