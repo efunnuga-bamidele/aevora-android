@@ -66,6 +66,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -127,21 +128,26 @@ fun Glass(modifier: Modifier = Modifier, radius: Int = 24, onClick: (() -> Unit)
     Column(m.padding(14.dp), content = content)
 }
 
-/** Aevora's mark: a sharp "A" chevron. */
+/** Novrin's mark: a cobalt "N" with an ice-blue accent along its diagonal (the desktop logo's exact shape). */
 @Composable
 fun AscendMark(size: Int = 30) {
-    val a = Sys.Cyan; val b = Sys.Violet
     Canvas(Modifier.size(size.dp)) {
-        val w = this.size.width; val h = this.size.height
-        val outer = Path().apply {
-            moveTo(w * 0.5f, h * 0.04f); lineTo(w * 0.98f, h * 0.96f); lineTo(w * 0.74f, h * 0.96f)
-            lineTo(w * 0.5f, h * 0.48f); lineTo(w * 0.26f, h * 0.96f); lineTo(w * 0.02f, h * 0.96f); close()
+        val k = this.size.minDimension / 16f
+        scale(k, k, pivot = Offset.Zero) {
+            drawPath(NOVRIN_N, NOVRIN_COBALT)
+            drawPath(NOVRIN_ACCENT, NOVRIN_ICE)
         }
-        drawPath(outer, Brush.linearGradient(listOf(b, a), Offset(0f, h), Offset(w, 0f)))
-        val inner = Path().apply { moveTo(w * 0.5f, h * 0.62f); lineTo(w * 0.62f, h * 0.86f); lineTo(w * 0.38f, h * 0.86f); close() }
-        drawPath(inner, a.copy(alpha = 0.85f))
     }
 }
+
+private val NOVRIN_N = androidx.compose.ui.graphics.vector.PathParser().parsePathString(
+    "M2.75 14.25L2.75 3.02C2.75 2.319 3.319 1.75 4.02 1.75C4.416 1.75 4.79 1.935 5.03 2.25L11 10.079L11 1.75" +
+        "L13.25 1.75L13.25 12.98C13.25 13.681 12.681 14.25 11.98 14.25C11.584 14.25 11.21 14.065 10.97 13.75L5 5.921L5 14.25Z",
+).toPath()
+private val NOVRIN_ACCENT = androidx.compose.ui.graphics.vector.PathParser()
+    .parsePathString("M7.631 5.661L10.158 8.974L8.369 10.339L5.842 7.026Z").toPath()
+private val NOVRIN_COBALT = androidx.compose.ui.graphics.Color(0xFF2F6FEB)
+private val NOVRIN_ICE = androidx.compose.ui.graphics.Color(0xFF8BD6F3)
 
 // ── Command-centre home (top part) ───────────────────────────────
 
@@ -163,7 +169,7 @@ fun CommandTop(
             AscendMark(32)
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
-                Text("AEVORA", color = Sys.Text, fontSize = 21.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 6.sp, style = labelStyle())
+                Text("NOVRIN", color = Sys.Text, fontSize = 21.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 6.sp, style = labelStyle())
                 Text("PERSONAL COMMAND CENTRE", color = Sys.Dim, fontSize = 9.sp, letterSpacing = 2.5.sp, style = labelStyle())
             }
             Box(
@@ -570,7 +576,7 @@ fun SplitPickerDialog(vm: LauncherViewModel, first: AppEntry?, onDismiss: () -> 
                             Chip("${t.icon} ${t.title}") {
                                 val ia = Splitter.launchIntentFor(ctx, a!!.key)
                                 if (ia != null && !Splitter.pair(ctx, ia, Splitter.toolIntent(ctx, t.id)))
-                                    vm.systemMessage = "Tip: switch on “Aevora screen lock” in Accessibility so Aevora can split the screen."
+                                    vm.systemMessage = "Tip: switch on “Novrin screen lock” in Accessibility so Novrin can split the screen."
                                 onDismiss()
                             }
                         }
@@ -597,7 +603,7 @@ fun SplitPickerDialog(vm: LauncherViewModel, first: AppEntry?, onDismiss: () -> 
                         }
                     }
                 }
-                Text("Works best with the “Aevora screen lock” Accessibility switch on (Settings › Lock).",
+                Text("Works best with the “Novrin screen lock” Accessibility switch on (Settings › Lock).",
                     color = Sys.Dim, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
             }
         },
@@ -760,7 +766,7 @@ private fun ColumnScope.ToolsSlider(vm: LauncherViewModel, onSplitPicker: () -> 
     SlideHeader("Tools & apps", "Your engineering tools, split screen and favourites") { vm.slider = "" }
     ModeSwitch(mode) { mode = it }
     Text(if (mode == OpenMode.FULL) "Tools and apps open filling the screen."
-        else "Aevora's tools open in a small window you drag by its top bar; other apps float where Android allows it.",
+        else "Novrin's tools open in a small window you drag by its top bar; other apps float where Android allows it.",
         color = Sys.Dim, fontSize = 12.sp, lineHeight = 16.sp)
     fun go(i: Intent) { Splitter.open(ctx, i, mode); vm.slider = "" }
     SlideSection("Steam Toolkit · offline")
@@ -769,8 +775,8 @@ private fun ColumnScope.ToolsSlider(vm: LauncherViewModel, onSplitPicker: () -> 
     TileRows(listOfNotNull(
         Triple("⌖", "Scan QR / barcode") { vm.slider = ""; com.dele.ascend.FieldApps.scan(ctx) },
         com.dele.ascend.FieldApps.find(ctx, "flange")?.let { i -> Triple("🔩", "Flange Torque") { go(i) } },
-        com.dele.ascend.FieldApps.find(ctx, "hub")?.takeIf { it.`package`?.startsWith("org.aevora") == true || it.`package`?.contains("aevora") == true }
-            ?.let { i -> Triple("🛰", "Aevora Hub") { go(i) } },
+        com.dele.ascend.FieldApps.find(ctx, "hub")?.takeIf { it.`package`?.startsWith("org.aevora") == true || it.`package`?.contains("aevora") == true || it.`package`?.contains("novrin") == true }
+            ?.let { i -> Triple("🛰", "Novrin Hub") { go(i) } },
     ))
     SlideSection("Calculators")
     TileRows(ENG_TOOLS.map { t -> Triple(t.icon, t.title) { go(Splitter.toolIntent(ctx, t.id)) } } +
@@ -810,7 +816,7 @@ private fun ColumnScope.ControlsSlider(vm: LauncherViewModel) {
     }
     BrightnessSlider()
     VolumeSlider()
-    // Real switches where Aevora is allowed to flip them; otherwise they open the right Settings page.
+    // Real switches where Novrin is allowed to flip them; otherwise they open the right Settings page.
     var tick by remember { mutableStateOf(0) }
     val dndOn = com.dele.ascend.AevoraNotifications.dnd.value
     val locOn = remember(tick) { com.dele.ascend.QuickToggles.locationOn(ctx) }
@@ -829,7 +835,7 @@ private fun ColumnScope.ControlsSlider(vm: LauncherViewModel) {
         },
         Triple("📸", "Screenshot") {
             vm.slider = ""
-            if (AscendAccess.instance == null) vm.systemMessage = "Switch on “Aevora screen lock” in Accessibility for screenshots."
+            if (AscendAccess.instance == null) vm.systemMessage = "Switch on “Novrin screen lock” in Accessibility for screenshots."
             else android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
                 AscendAccess.instance?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_TAKE_SCREENSHOT)
             }, 600)
@@ -881,7 +887,7 @@ private fun NotificationsList(vm: LauncherViewModel) {
             modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { com.dele.ascend.AevoraNotifications.clearAll() }.padding(6.dp))
     }
     if (!connected && !com.dele.ascend.AevoraNotifications.allowed(ctx)) {
-        Text("Show your notifications and music controls here: allow Aevora once in the tablet's notification access list.",
+        Text("Show your notifications and music controls here: allow Novrin once in the tablet's notification access list.",
             color = Sys.Dim, fontSize = 12.sp)
         Chip("Allow notification access", highlight = true) {
             if (com.dele.ascend.AevoraNotifications.grantSelf(ctx)) vm.systemMessage = "Notifications will show here in a moment"
@@ -938,7 +944,7 @@ private fun BrightnessSlider() {
     var v by remember { mutableFloatStateOf(current / max) }
     Text("☀ Brightness", color = Sys.Dim, fontSize = 12.sp)
     if (!canWrite) {
-        Chip("Allow Aevora to change brightness") {
+        Chip("Allow Novrin to change brightness") {
             startSafely(ctx, Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, Uri.parse("package:${ctx.packageName}")))
         }
     } else {

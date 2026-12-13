@@ -15,7 +15,7 @@ import java.util.Calendar
 
 /**
  * My Home automations: daily schedules per socket, Away mode, an energy price for costs, and an alert when
- * a socket has been on longer than you allow. Runs on SmartHome's sampler tick (every 30 s while Aevora runs).
+ * a socket has been on longer than you allow. Runs on SmartHome's sampler tick (every 30 s while Novrin runs).
  */
 object HomeAuto {
     /** days: Calendar.SUNDAY..SATURDAY (1..7). */

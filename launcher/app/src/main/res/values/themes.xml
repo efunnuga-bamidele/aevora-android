@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="bg">#FF02060F</color>
-    <color name="icon_bg">#FF050B18</color>
+    <color name="icon_bg">#FF1747AF</color>
 
     <style name="Theme.Ascend" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@android:color/transparent</item>
@@ -16,7 +16,7 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
-    <!-- Aevora's own floating tool windows -->
+    <!-- Novrin's own floating tool windows -->
     <style name="Theme.Ascend.Float" parent="Theme.Ascend.Tool">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>

@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Novrin mark: white N with the ice-blue accent, scaled into the adaptive-icon safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M54,28 L78,54 L54,80 L30,54 Z"
-        android:strokeColor="#4FC3FF"
-        android:strokeWidth="3" />
-    <path
-        android:fillColor="#8B5CF6"
-        android:pathData="M54,40 L66,56 L59,56 L59,68 L49,68 L49,56 L42,56 Z" />
+    <group
+        android:scaleX="3.8"
+        android:scaleY="3.8"
+        android:translateX="23.6"
+        android:translateY="23.6">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M2.75 14.25L2.75 3.02C2.75 2.319 3.319 1.75 4.02 1.75C4.416 1.75 4.79 1.935 5.03 2.25L11 10.079L11 1.75L13.25 1.75L13.25 12.98C13.25 13.681 12.681 14.25 11.98 14.25C11.584 14.25 11.21 14.065 10.97 13.75L5 5.921L5 14.25Z" />
+        <path
+            android:fillColor="#FF8BD6F3"
+            android:pathData="M7.631 5.661L10.158 8.974L8.369 10.339L5.842 7.026Z" />
+    </group>
 </vector>

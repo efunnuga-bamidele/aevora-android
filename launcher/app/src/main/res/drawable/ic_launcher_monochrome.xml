@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon layer (Android 13+): the Novrin N alone, tinted by the system. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="3.8"
+        android:scaleY="3.8"
+        android:translateX="23.6"
+        android:translateY="23.6">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M2.75 14.25L2.75 3.02C2.75 2.319 3.319 1.75 4.02 1.75C4.416 1.75 4.79 1.935 5.03 2.25L11 10.079L11 1.75L13.25 1.75L13.25 12.98C13.25 13.681 12.681 14.25 11.98 14.25C11.584 14.25 11.21 14.065 10.97 13.75L5 5.921L5 14.25Z" />
+    </group>
+</vector>

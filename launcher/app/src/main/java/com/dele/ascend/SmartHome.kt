@@ -43,10 +43,10 @@ import javax.crypto.spec.IvParameterSpec
 import javax.crypto.spec.SecretKeySpec
 
 /**
- * My Home: Aevora's own smart-home engine (Home Sockets merged in).
+ * My Home: Novrin's own smart-home engine (Home Sockets merged in).
  * Sockets are switched over home Wi-Fi (Tapo, CozyLife), the Smart Life cloud, or Alexa, whichever answers.
  * Readings (watts, volts, amps, kWh, temperature, humidity) are logged on the tablet for 7 days for the graphs.
- * Everything, sign-ins included, stays in Aevora's private storage on this tablet.
+ * Everything, sign-ins included, stays in Novrin's private storage on this tablet.
  */
 object SmartHome {
     data class Device(
@@ -100,7 +100,7 @@ object SmartHome {
     /** While a graph or the energy page is on screen, readings come every 30 s instead of every 5 min. */
     var watching by mutableStateOf(0)
 
-    // Accounts (private to Aevora)
+    // Accounts (private to Novrin)
     var tapoEmail = ""; var tapoPassword = ""
     var alexaCookie = ""; var alexaRegion = "uk"
     var tuyaRegion = "eu"; var tuyaKey = ""; var tuyaSecret = ""
@@ -122,7 +122,7 @@ object SmartHome {
         scope.launch { pruneHistory() }
     }
 
-    /** Keeps readings coming while Aevora runs (it is the home screen, so it always does). */
+    /** Keeps readings coming while Novrin runs (it is the home screen, so it always does). */
     fun startSampler(ctx: Context) {
         init(ctx)
         if (sampler?.isActive == true) return

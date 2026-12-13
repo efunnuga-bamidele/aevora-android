@@ -17,8 +17,8 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 
 /**
- * Lets Aevora's Controls panel show your notifications and what's playing, like One UI's quick panel.
- * You switch it on once (Settings › Notifications › Device & app notifications › Aevora).
+ * Lets Novrin's Controls panel show your notifications and what's playing, like One UI's quick panel.
+ * You switch it on once (Settings › Notifications › Device & app notifications › Novrin).
  */
 class AevoraNotifications : NotificationListenerService() {
     data class Item(
@@ -39,7 +39,7 @@ class AevoraNotifications : NotificationListenerService() {
         }
 
         /**
-         * When you tap "Allow": switches the access on directly where Aevora may change secure settings
+         * When you tap "Allow": switches the access on directly where Novrin may change secure settings
          * (the flashed OS, or after the laptop's one-time grant). False means open the Settings list instead.
          */
         fun grantSelf(ctx: Context): Boolean = runCatching {
@@ -52,7 +52,7 @@ class AevoraNotifications : NotificationListenerService() {
         fun dismiss(key: String) { runCatching { instance?.cancelNotification(key) } }
         fun clearAll() { runCatching { instance?.cancelAllNotifications() } }
 
-        /** Do not disturb on or off (priority only when on). False when Aevora can't change it. */
+        /** Do not disturb on or off (priority only when on). False when Novrin can't change it. */
         fun setDnd(on: Boolean): Boolean {
             val s = instance ?: return false
             return runCatching {
@@ -134,13 +134,13 @@ class AevoraNotifications : NotificationListenerService() {
     }
 }
 
-/** Real switches where Android lets Aevora flip them (on the flashed OS, or after the laptop grants it). */
+/** Real switches where Android lets Novrin flip them (on the flashed OS, or after the laptop grants it). */
 object QuickToggles {
     fun locationOn(ctx: Context): Boolean = runCatching {
         ctx.getSystemService(android.location.LocationManager::class.java)?.isLocationEnabled == true
     }.getOrDefault(false)
 
-    /** Turns location on or off. False when Aevora isn't allowed to (then open Settings instead). */
+    /** Turns location on or off. False when Novrin isn't allowed to (then open Settings instead). */
     fun setLocation(ctx: Context, on: Boolean): Boolean = runCatching {
         @Suppress("DEPRECATION")
         Settings.Secure.putInt(ctx.contentResolver, Settings.Secure.LOCATION_MODE,

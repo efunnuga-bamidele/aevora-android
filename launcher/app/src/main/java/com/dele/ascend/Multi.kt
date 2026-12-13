@@ -64,12 +64,12 @@ import com.dele.ascend.ui.Chip
 import com.dele.ascend.ui.Sys
 import com.dele.ascend.ui.Themes
 
-/** How a tool or app is opened from Aevora. */
+/** How a tool or app is opened from Novrin. */
 enum class OpenMode { FULL, SPLIT, FLOAT }
 
 /**
- * Two apps at once. Android doesn't let a launcher start split screen directly, so Aevora opens the
- * first app, asks Android to split it (through the Aevora screen-lock accessibility switch), then opens
+ * Two apps at once. Android doesn't let a launcher start split screen directly, so Novrin opens the
+ * first app, asks Android to split it (through the Novrin screen-lock accessibility switch), then opens
  * the second app in the other half.
  */
 object Splitter {
@@ -180,7 +180,7 @@ open class ToolActivity : ComponentActivity() {
                 }
             }
         }
-        if (floating) setContentView(FloatWin.wrap(this, "Aevora Tools", androidx.compose.ui.platform.ComposeView(this).apply { setContent { ui() } }) {
+        if (floating) setContentView(FloatWin.wrap(this, "Novrin Tools", androidx.compose.ui.platform.ComposeView(this).apply { setContent { ui() } }) {
             startActivity(Intent(intent).setClass(this, ToolActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); finish() })
         else setContent { ui() }
     }
@@ -237,7 +237,7 @@ class EdgePanelService : Service() {
         nm.createNotificationChannel(NotificationChannel(CHANNEL, "Edge panel", NotificationManager.IMPORTANCE_MIN))
         val n = Notification.Builder(this, CHANNEL)
             .setSmallIcon(android.R.drawable.ic_menu_manage)
-            .setContentTitle("Aevora edge panel")
+            .setContentTitle("Novrin edge panel")
             .setContentText("Handles on both edges: controls on the left, tools and apps on the right")
             .setOngoing(true).build()
         if (Build.VERSION.SDK_INT >= 34) startForeground(7, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
@@ -278,7 +278,7 @@ class EdgePanelService : Service() {
             }
         }
         val v = android.widget.FrameLayout(this).apply {
-            contentDescription = if (left) "Open Aevora controls" else "Open Aevora edge panel"
+            contentDescription = if (left) "Open Novrin controls" else "Open Novrin edge panel"
             addView(bar, android.widget.FrameLayout.LayoutParams(dp(9), dp(110), if (left) Gravity.START else Gravity.END))
             if (Build.VERSION.SDK_INT >= 29) addOnLayoutChangeListener { view, _, _, _, _, _, _, _, _ ->
                 view.systemGestureExclusionRects = listOf(android.graphics.Rect(0, 0, view.width, view.height))
@@ -359,19 +359,19 @@ class EdgePanelService : Service() {
         fun openIntent(i: Intent) {
             closePanel()
             if (!Splitter.open(this, i, mode) && mode == OpenMode.SPLIT) {
-                Toast.makeText(this, "For split screen, switch on “Aevora screen lock” in Accessibility (Settings › Lock).", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "For split screen, switch on “Novrin screen lock” in Accessibility (Settings › Lock).", Toast.LENGTH_LONG).show()
             }
         }
 
         fun global(action: Int) {
             closePanel()
             if (AscendAccess.instance?.performGlobalAction(action) != true)
-                Toast.makeText(this, "Switch on “Aevora screen lock” in Accessibility for this.", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "Switch on “Novrin screen lock” in Accessibility for this.", Toast.LENGTH_LONG).show()
         }
         fun go(i: Intent) { closePanel(); runCatching { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
         if (left) {
             // The left handle: quick controls, the same idea as the Controls slider on the home screen.
-            item(emoji("⌂"), "Aevora") { go(Intent(this, MainActivity::class.java)) }
+            item(emoji("⌂"), "Novrin") { go(Intent(this, MainActivity::class.java)) }
             item(emoji("⚙"), "Settings") { closePanel(); SettingsActivity.open(this) }
             packageManager.getLaunchIntentForPackage("org.aevora.pocket")?.let { echo -> item(emoji("✦"), "ECHO") { go(echo) } }
             item(emoji("📶"), "Internet") { go(Intent(Settings.Panel.ACTION_INTERNET_CONNECTIVITY)) }
@@ -405,9 +405,9 @@ class EdgePanelService : Service() {
         item(emoji("⧉"), "Split now") {
             closePanel()
             if (AscendAccess.instance?.performGlobalAction(AccessibilityService.GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN) != true)
-                Toast.makeText(this, "Switch on “Aevora screen lock” in Accessibility to split screens.", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "Switch on “Novrin screen lock” in Accessibility to split screens.", Toast.LENGTH_LONG).show()
         }
-        item(emoji("⌂"), "Aevora") {
+        item(emoji("⌂"), "Novrin") {
             closePanel()
             runCatching { startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
         }

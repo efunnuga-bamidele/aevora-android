@@ -86,7 +86,7 @@ import kotlin.math.hypot
 import kotlin.math.min
 import kotlin.math.sqrt
 
-/** My Home: Aevora's smart home (Home Sockets merged in), laid out like an Echo Show / SmartThings hub. */
+/** My Home: Novrin's smart home (Home Sockets merged in), laid out like an Echo Show / SmartThings hub. */
 private enum class Sec(val label: String, val icon: String) {
     OVERVIEW("Overview", "home"), PLAN("Floor plan", "cube"), DEVICES("Devices", "grid"), ENERGY("Energy", "bolt"),
     CLIMATE("Climate", "thermo"), SCENES("Scenes", "spark"), AUTO("Automations", "clock"), SETTINGS("Settings", "gear")
@@ -739,7 +739,7 @@ private fun SettingsSection() {
         Field("Tapo password", tapoP, secret = true) { tapoP = it }
     }
     Row { Spacer(Modifier.weight(1f)); Pill("Save sign-ins", accent = true) { saveAll(); toast("Saved on this tablet only") } }
-    Text("Sign-ins and readings stay in Aevora's private storage on this tablet. Readings are kept for 7 days for the graphs.",
+    Text("Sign-ins and readings stay in Novrin's private storage on this tablet. Readings are kept for 7 days for the graphs.",
         color = Sys.Dim, fontSize = 12.sp)
 }
 
@@ -795,7 +795,7 @@ private fun DeviceSheet(d: SmartHome.Device, toggle: (SmartHome.Device) -> Unit,
         val now = System.currentTimeMillis()
         if (shown != null) LineChart(hist.filter { !shown.pick(it).isNaN() }.map { it.t to shown.pick(it) }, now - range * HOUR, now,
             shown.color, shown.unit, Modifier.fillMaxWidth().height(220.dp), decimals = shown.decimals)
-        else Text("No readings logged yet. They build up every 30 seconds to 5 minutes while Aevora runs.", color = Sys.Dim, fontSize = 13.sp)
+        else Text("No readings logged yet. They build up every 30 seconds to 5 minutes while Novrin runs.", color = Sys.Dim, fontSize = 13.sp)
         if (daily.isNotEmpty()) {
             Text("Energy per day (Smart Life)", color = Sys.Text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             BarChart(daily.map { it.key.takeLast(2) to it.value.toFloat() }, Sys.Cyan, "kWh", Modifier.fillMaxWidth().height(150.dp))

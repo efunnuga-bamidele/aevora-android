@@ -316,7 +316,7 @@ fun AscendApp(vm: LauncherViewModel, actions: HostActions) {
             val parts = it[0].trim().replace('.', ':').split(':')
             val h = parts.getOrNull(0)?.toIntOrNull()
             val m = parts.getOrNull(1)?.toIntOrNull() ?: 0
-            if (h != null && h in 0..23 && m in 0..59) { setAlarm(ctx, h, m, it[1].ifBlank { "Aevora" }); vm.systemMessage = "Alarm set for %02d:%02d".format(h, m) }
+            if (h != null && h in 0..23 && m in 0..59) { setAlarm(ctx, h, m, it[1].ifBlank { "Novrin" }); vm.systemMessage = "Alarm set for %02d:%02d".format(h, m) }
             else vm.systemMessage = "Please type a time like 06:15"
             ask = ""
         }) { ask = "" }
@@ -457,7 +457,7 @@ private fun HomePage(
         }
 
         if (!vm.isDefaultHome) {
-            Banner("Set Aevora as your home app", "Choose Aevora as your default launcher.", Sys.Warn, actions.requestHome)
+            Banner("Set Novrin as your home app", "Choose Novrin as your default launcher.", Sys.Warn, actions.requestHome)
         }
         vm.update?.let { u ->
             Banner("Update available · ${u.versionName}", "Tap to download the new build (you are on v${BuildConfig.VERSION_NAME}).", Sys.Violet) {
@@ -730,7 +730,7 @@ private fun SearchPage(
 
         val q = query.trim().lowercase()
         if (q.length >= 3 && listOf("settings", "ascend", "theme", "wallpaper", "transition", "launcher").any { it.startsWith(q) || q.startsWith(it) }) {
-            ActionLine("Open Aevora settings", color = Sys.Cyan) { onQuery(""); focus.clearFocus(); onSettings() }
+            ActionLine("Open Novrin settings", color = Sys.Cyan) { onQuery(""); focus.clearFocus(); onSettings() }
         }
         if (query.isNotBlank()) {
             ActionLine("Search the web for “${query.trim()}”", color = Sys.Cyan) {
@@ -799,7 +799,7 @@ private fun Modifier.pageTransition(pager: PagerState, page: Int, style: String)
 }
 
 
-/** Your home-screen widgets, under the Aevora home, in two or three balanced columns. */
+/** Your home-screen widgets, under the Novrin home, in two or three balanced columns. */
 @Composable
 private fun DeskWidgets(
     vm: LauncherViewModel,

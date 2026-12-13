@@ -170,7 +170,7 @@ fun ClockWidget(vm: LauncherViewModel, now: LocalDateTime, onNewAlarm: () -> Uni
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Chip("+ Alarm", highlight = true) { onNewAlarm() }
             listOf(5 to 30, 6 to 0, 6 to 30, 7 to 0).forEach { (h, m) ->
-                Chip("%02d:%02d".format(h, m)) { setAlarm(ctx, h, m, "Aevora") }
+                Chip("%02d:%02d".format(h, m)) { setAlarm(ctx, h, m, "Novrin") }
             }
             listOf(5, 10, 25).forEach { min -> Chip("⏱ $min min") { setTimer(ctx, min * 60) } }
         }
@@ -185,7 +185,7 @@ fun setAlarm(ctx: Context, hour: Int, minute: Int, label: String) {
 
 fun setTimer(ctx: Context, seconds: Int) {
     startSafely(ctx, Intent(AlarmClock.ACTION_SET_TIMER)
-        .putExtra(AlarmClock.EXTRA_LENGTH, seconds).putExtra(AlarmClock.EXTRA_MESSAGE, "Aevora timer")
+        .putExtra(AlarmClock.EXTRA_LENGTH, seconds).putExtra(AlarmClock.EXTRA_MESSAGE, "Novrin timer")
         .putExtra(AlarmClock.EXTRA_SKIP_UI, true))
 }
 

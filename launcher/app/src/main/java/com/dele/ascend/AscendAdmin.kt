@@ -13,7 +13,7 @@ import android.net.Uri
 import android.provider.Settings
 import android.view.accessibility.AccessibilityEvent
 
-/** Lets Aevora lock the screen with "Lock now". Nothing else. */
+/** Lets Novrin lock the screen with "Lock now". Nothing else. */
 class AscendAdmin : DeviceAdminReceiver()
 
 /**
@@ -62,7 +62,7 @@ object ScreenLock {
         return null
     }
 
-    /** Opens Accessibility settings at Aevora's switch (falls back to the main list). */
+    /** Opens Accessibility settings at Novrin's switch (falls back to the main list). */
     fun openAccessibility(ctx: Context) {
         val comp = ComponentName(ctx, AscendAccess::class.java).flattenToString()
         val details = Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS")
@@ -88,12 +88,12 @@ object ScreenLock {
         val i = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)
             .putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, admin(ctx))
             .putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                "Lets Aevora turn the screen off and lock it when you double-tap the home screen.")
+                "Lets Novrin turn the screen off and lock it when you double-tap the home screen.")
         val act = ctx.activity()
         runCatching { if (act != null) act.startActivity(i) else ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     }
 
-    /** Gives the permission back (needed before Aevora can be uninstalled). */
+    /** Gives the permission back (needed before Novrin can be uninstalled). */
     fun removeAdmin(ctx: Context) {
         runCatching { ctx.getSystemService(DevicePolicyManager::class.java)?.removeActiveAdmin(admin(ctx)) }
     }

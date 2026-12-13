@@ -29,12 +29,12 @@ import androidx.compose.ui.unit.dp
 import com.dele.ascend.R
 
 /**
- * Aevora glass: frosted panels over the Aevora wave.
+ * Novrin glass: frosted panels over the Novrin wave.
  * The wallpaper is drawn sharp behind everything; each glass panel paints the matching piece of a
  * pre-frosted copy behind itself, so it looks like real blurred glass at no running cost.
  */
 object Glass {
-    /** Glass finish on (the Aevora default) or plain solid panels. */
+    /** Glass finish on (the Novrin default) or plain solid panels. */
     var on by mutableStateOf(true)
     /** Size of the whole window in pixels, so panels can line up with the wallpaper. */
     var root by mutableStateOf(IntSize(1, 1))
@@ -50,7 +50,7 @@ object Glass {
 
 val DESK_LAYOUTS = setOf("AEVORA", "TAB", "FLUENT")
 
-/** The full-screen Aevora wave behind the home screen (light by day, deep blue at night). */
+/** The full-screen Novrin wave behind the home screen (light by day, deep blue at night). */
 @Composable
 fun GlassWallpaper(forceDark: Boolean = false) {
     val light = Sys.theme.light && !forceDark

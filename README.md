@@ -1,16 +1,16 @@
-# Aevora for Android
+# Novrin for Android
 
-Dele's Android apps for the Aevora system, built for the Galaxy Tab S9 FE (SM-X510) and the POCO X7.
+Dele's Android apps for the Novrin system (formerly Aevora), built for the Galaxy Tab S9 FE (SM-X510) and the POCO X7.
 
 | Folder | App | Package |
 |---|---|---|
-| `launcher/` | **Aevora** – the home screen and system layer (My Home, Steam Toolkit, side sliders, standby, backup and app updates) | `org.aevora.home` |
-| `echo/` | **Aevora ECHO** – the on-device AI assistant and avatar (`echo/android`) | `org.aevora.pocket` |
+| `launcher/` | **Novrin** – the home screen and system layer (My Home, Steam Toolkit, side sliders, standby, backup and app updates) | `org.aevora.home` |
+| `echo/` | **ECHO** – the on-device AI assistant and avatar (`echo/android`) | `org.aevora.pocket` |
 
 ## Building
 
 The launcher builds on GitHub Actions (`.github/workflows/launcher.yml`) on every push to `main`, and the APK is attached to the run as an artifact.
-Release builds are signed with the Aevora key, kept only in the repository secrets:
+Release builds are signed with the release key, kept only in the repository secrets:
 
 - `AEVORA_KEYSTORE_B64` – the keystore file, base64 encoded
 - `AEVORA_KEYSTORE_PASSWORD` – the keystore password
@@ -24,3 +24,6 @@ ECHO's build script (`echo/android/build.py`) was written for the old Windows la
 
 - Launcher source recovered from the working copy after the Windows laptop was formatted (Dec 2026).
 - ECHO source from the private `aevora` repository, branch `codex/echo-routine-fix` (5 Dec 2026), folder `Mobile/AI Model`.
+
+## Name
+The system was renamed from Aevora to **Novrin** on 13 Dec 2026 (Novrin OS, by BJTM Technologies). Everything you see now says Novrin. The Android package names (`org.aevora.home`, `org.aevora.pocket`), the repository name and the secret names still say aevora on purpose: changing a package name makes Android treat it as a different app, so it would need another uninstall and would break updates.

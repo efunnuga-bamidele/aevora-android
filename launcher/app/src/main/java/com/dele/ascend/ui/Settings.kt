@@ -85,7 +85,7 @@ fun SettingsScreen(vm: LauncherViewModel, actions: HostActions, onEditName: () -
                 verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text("Settings", color = Sys.Text, fontSize = 30.sp, fontWeight = FontWeight.SemiBold)
-                    Text("Personalise your Aevora", color = Sys.Dim, fontSize = 13.sp)
+                    Text("Personalise your Novrin", color = Sys.Dim, fontSize = 13.sp)
                 }
                 Box(Modifier.size(44.dp).clip(CircleShape).background(Sys.Text.copy(alpha = 0.06f)).clickable { onClose() },
                     contentAlignment = Alignment.Center) { AIcon("close", Sys.Dim, 20.dp) }
@@ -141,7 +141,7 @@ private fun SettingsTabBar(active: Int, onPick: (Int) -> Unit) {
     }
 }
 
-/** Aevora-styled front page for the system settings: tiles that open each Samsung screen. */
+/** Novrin-styled front page for the system settings: tiles that open each Samsung screen. */
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun SystemTab(vm: LauncherViewModel) {
@@ -176,8 +176,8 @@ private fun SystemTab(vm: LauncherViewModel) {
         SettingsTile("ℹ", "About tablet") { go(Settings.ACTION_DEVICE_INFO_SETTINGS) }
     }
     ActionLine("Full Samsung settings  ›") { go(Settings.ACTION_SETTINGS) }
-    ActionLine("Aevora app info & permissions  ›") { appInfo() }
-    Text("These open the tablet's own settings screens. Aevora will restyle them fully once it is installed as the system.",
+    ActionLine("Novrin app info & permissions  ›") { appInfo() }
+    Text("These open the tablet's own settings screens. Novrin will restyle them fully once it is installed as the system.",
         color = Sys.Dim, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp))
 }
 
@@ -275,7 +275,7 @@ private fun ColumnScope.LookTab(vm: LauncherViewModel) {
     SystemPanel("Match my phone") {
         Text("Use the colours of the wallpaper you set in HyperOS / Poco, like Poco Launcher does.", color = Sys.Dim, fontSize = 13.sp)
         Toggle("Follow my phone's colours", "Changes by itself when you change wallpaper", vm.followPhone) { vm.toggleFollowPhone() }
-        Toggle("Glass finish", "Frosted panels over the Aevora wave · off for plain solid panels", vm.glass) { vm.toggleGlass() }
+        Toggle("Glass finish", "Frosted panels over the Novrin wave · off for plain solid panels", vm.glass) { vm.toggleGlass() }
         Toggle("Light by day, dark at night", if (vm.darkHours.isBlank()) "Follows the tablet's dark mode" else "On your own schedule below", vm.autoDark) { vm.toggleAutoDark() }
         if (vm.autoDark) Choices(listOf("" to "Tablet's dark mode", "19-7" to "Dark 19:00–07:00", "20-7" to "Dark 20:00–07:00",
             "21-6" to "Dark 21:00–06:00", "22-7" to "Dark 22:00–07:00"), vm.darkHours) { vm.pickDarkHours(it) }
@@ -345,7 +345,7 @@ private fun ColumnScope.IconsTab(vm: LauncherViewModel) {
         Text("Icon packs from the Play Store replace your app icons with a whole designed set.", color = Sys.Dim, fontSize = 13.sp)
         Spacer(Modifier.height(8.dp))
         val hyper = if (HyperTheme.isXiaomi(ctx)) listOf(HyperTheme.ICONS_ID to "Poco theme icons") else emptyList()
-        Choices(listOf("" to "Aevora designs") + hyper + vm.iconPacks.map { it.pkg to it.label }, vm.iconPack) { vm.pickIconPack(it) }
+        Choices(listOf("" to "Novrin designs") + hyper + vm.iconPacks.map { it.pkg to it.label }, vm.iconPack) { vm.pickIconPack(it) }
         if (hyper.isNotEmpty()) {
             Text("“Poco theme icons” borrows the icons of the theme you applied in the Themes app, if your phone allows it.",
                 color = Sys.Dim, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
@@ -375,7 +375,7 @@ private fun ColumnScope.WallpaperTab(vm: LauncherViewModel, actions: HostActions
             Chip("📂 Built-in wallpapers") { showPhoneWalls = true }
             Chip("🎨 Themes app") { if (!HyperTheme.openThemesApp(ctx)) actions.systemWallpaper() }
         }
-        Text("Tip: pick a theme or wallpaper in the Themes app, come back, and Aevora shows it and matches its colours.",
+        Text("Tip: pick a theme or wallpaper in the Themes app, come back, and Novrin shows it and matches its colours.",
             color = Sys.Dim, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
     }
     SystemPanel("Launcher background") {
@@ -527,7 +527,7 @@ private fun ColumnScope.HomeTab(vm: LauncherViewModel, actions: HostActions, onE
         Text("Swipe in from the right edge of the home screen for tools, split screen and favourites; from the left edge for controls.",
             color = Sys.Text, fontSize = 13.sp)
         Toggle("Edge panel over other apps", "Handles on both edges of every app: controls left, tools right", vm.edgePanel) { vm.toggleEdgePanel() }
-        Text("Split screen and screenshots use the “Aevora screen lock” Accessibility switch (Settings › Lock).",
+        Text("Split screen and screenshots use the “Novrin screen lock” Accessibility switch (Settings › Lock).",
             color = Sys.Dim, fontSize = 12.sp)
     }
     SystemPanel("Navigation bar") {
@@ -563,7 +563,7 @@ private fun ColumnScope.HomeTab(vm: LauncherViewModel, actions: HostActions, onE
     }
     BackupPanel(vm)
     SystemPanel("Default home") {
-        ActionLine(if (vm.isDefaultHome) "✓ Aevora is your home screen" else "Make Aevora your home screen  ›") { actions.requestHome() }
+        ActionLine(if (vm.isDefaultHome) "✓ Novrin is your home screen" else "Make Novrin your home screen  ›") { actions.requestHome() }
         ActionLine("Show my weather location  ›") { actions.requestLocation() }
         ActionLine("Show my calendar  ›") { actions.requestCalendar() }
     }
@@ -571,7 +571,7 @@ private fun ColumnScope.HomeTab(vm: LauncherViewModel, actions: HostActions, onE
 
 @Composable
 private fun ColumnScope.AboutTab(vm: LauncherViewModel) {
-    SystemPanel("Aevora") {
+    SystemPanel("Novrin") {
         Text("Version ${BuildConfig.VERSION_NAME}", color = Sys.Text, fontSize = 15.sp)
         Text("${vm.apps.size} apps · ${Themes.all.size} themes · ${IconStyler.styles.size} icon styles · ${FONTS.size} fonts",
             color = Sys.Dim, fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -581,7 +581,7 @@ private fun ColumnScope.AboutTab(vm: LauncherViewModel) {
     UpdatesPanel(vm)
 }
 
-/** Settings › About › App updates: install new builds of Aevora, ECHO and your other apps from a folder. */
+/** Settings › About › App updates: install new builds of Novrin, ECHO and your other apps from a folder. */
 @Composable
 private fun UpdatesPanel(vm: LauncherViewModel) {
     val ctx = LocalContext.current
@@ -612,8 +612,8 @@ private fun UpdatesPanel(vm: LauncherViewModel) {
     LaunchedEffect(Unit) { scan() }
 
     SystemPanel("App updates") {
-        Text("Install new builds of Aevora, ECHO and your other apps without the laptop. Put the .apk files in a folder on this tablet " +
-            "(Download works well), choose it once, and Aevora shows what's newer. Android asks you to confirm every install.",
+        Text("Install new builds of Novrin, ECHO and your other apps without the laptop. Put the .apk files in a folder on this tablet " +
+            "(Download works well), choose it once, and Novrin shows what's newer. Android asks you to confirm every install.",
             color = Sys.Text, fontSize = 13.sp)
         val folderName = folder?.let { android.net.Uri.decode(it.lastPathSegment ?: "").substringAfter(':').ifBlank { "Internal storage" } }
         ActionLine(if (folderName == null) "📁  Choose the updates folder  ›" else "📁  Folder: $folderName  (change)  ›") { pickFolder.launch(null) }
@@ -657,7 +657,7 @@ private fun BackupPanel(vm: LauncherViewModel) {
                 runCatching { com.dele.ascend.Backup.restore(ctx, com.dele.ascend.Backup.decode(text, pass)) }
             }
             res.onSuccess { msg ->
-                android.widget.Toast.makeText(ctx, "$msg Aevora restarts now.", android.widget.Toast.LENGTH_LONG).show()
+                android.widget.Toast.makeText(ctx, "$msg Novrin restarts now.", android.widget.Toast.LENGTH_LONG).show()
                 kotlinx.coroutines.delay(1800)
                 com.dele.ascend.restartLauncher(ctx)
             }.onFailure { e ->
@@ -688,7 +688,7 @@ private fun BackupPanel(vm: LauncherViewModel) {
         }
         val autoText = if (lastAuto == 0L) "not made yet" else
             java.text.SimpleDateFormat("d MMM, HH:mm", java.util.Locale.UK).format(java.util.Date(lastAuto))
-        Text("Automatic backup: $autoText. It is kept in Documents › Aevora and updated daily. It leaves out your sign-ins; " +
+        Text("Automatic backup: $autoText. It is kept in Documents › Novrin and updated daily. It leaves out your sign-ins; " +
             "for those, use Back up now with a password.", color = Sys.Dim, fontSize = 12.sp)
     }
 
@@ -708,6 +708,6 @@ private fun BackupPanel(vm: LauncherViewModel) {
             }
         }) { ask = "" }
     if (ask == "restore-pass") InputDialog("Locked backup", listOf("Password"), secret = true, confirm = "Restore",
-        note = "This backup holds sign-ins and is locked. Restoring replaces your current Aevora settings.",
+        note = "This backup holds sign-ins and is locked. Restoring replaces your current Novrin settings.",
         onDone = { v -> ask = ""; pendingRestore?.let { restoreText(it, v[0]) }; pendingRestore = null }) { ask = ""; pendingRestore = null }
 }

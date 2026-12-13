@@ -1,4 +1,4 @@
-name: Aevora launcher
+name: Novrin launcher
 
 on:
   push:
@@ -41,16 +41,16 @@ jobs:
           # Version = minutes since 2026, so every build is newer than the last (the in-app updater relies on it).
           export ASCEND_BUILD=$(( ($(date +%s) - 1767225600) / 60 ))
           ./gradlew --no-daemon assembleRelease
-          mkdir -p out && cp app/build/outputs/apk/release/*.apk "out/Aevora-1.0.$ASCEND_BUILD.apk"
+          mkdir -p out && cp app/build/outputs/apk/release/*.apk "out/Novrin-1.0.$ASCEND_BUILD.apk"
           echo "BUILD=$ASCEND_BUILD" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         with:
-          name: Aevora
+          name: Novrin
           path: launcher/out/*.apk
       - name: Publish as a GitHub release (direct download link for the devices)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "launcher-1.0.$BUILD" out/*.apk --latest \
-            --title "Aevora launcher 1.0.$BUILD" \
+            --title "Novrin launcher 1.0.$BUILD" \
             --notes "Built from ${GITHUB_SHA::7}. Install on the tablet or phone; the in-app updater compares the build number."

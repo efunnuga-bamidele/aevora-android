@@ -106,7 +106,7 @@ fun PenPad(onClose: () -> Unit) {
                 Chip("Paper") { paper = if (paper == Color(0xFF0E1118)) Color(0xFFF7F5EF) else Color(0xFF0E1118) }
                 Chip("Undo") { if (strokes.isNotEmpty()) strokes.removeAt(strokes.lastIndex) }
                 Chip("Clear") { strokes.clear() }
-                Chip("Save") { note = if (save(ctx, strokes, area, paper)) "Saved to Pictures › Aevora" else "Couldn't save" }
+                Chip("Save") { note = if (save(ctx, strokes, area, paper)) "Saved to Pictures › Novrin" else "Couldn't save" }
                 Chip("Close") { onClose() }
             }
             if (note.isNotEmpty()) Text(note, color = Color(0xFF8AB4FF), fontSize = 12.sp, modifier = Modifier.padding(horizontal = 18.dp))
@@ -159,7 +159,7 @@ fun PenPad(onClose: () -> Unit) {
 
 private fun Color.luminance() = 0.2126f * red + 0.7152f * green + 0.0722f * blue
 
-/** Saves the page as a PNG in Pictures/Aevora. */
+/** Saves the page as a PNG in Pictures/Novrin. */
 private fun save(ctx: Context, strokes: List<Stroke>, area: IntSize, paper: Color): Boolean = runCatching {
     if (area.width <= 0 || area.height <= 0) return false
     val bmp = Bitmap.createBitmap(area.width, area.height, Bitmap.Config.ARGB_8888)
@@ -171,9 +171,9 @@ private fun save(ctx: Context, strokes: List<Stroke>, area: IntSize, paper: Colo
         for (i in 1 until s.xs.size) { p.strokeWidth = s.width(i); c.drawLine(s.xs[i - 1], s.ys[i - 1], s.xs[i], s.ys[i], p) }
     }
     val values = ContentValues().apply {
-        put(MediaStore.Images.Media.DISPLAY_NAME, "Aevora-pen-${System.currentTimeMillis()}.png")
+        put(MediaStore.Images.Media.DISPLAY_NAME, "Novrin-pen-${System.currentTimeMillis()}.png")
         put(MediaStore.Images.Media.MIME_TYPE, "image/png")
-        put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Aevora")
+        put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Novrin")
     }
     val uri = ctx.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: return false
     ctx.contentResolver.openOutputStream(uri)?.use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) } != null

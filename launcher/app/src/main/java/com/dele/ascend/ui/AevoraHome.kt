@@ -122,7 +122,7 @@ fun AIcon(name: String, color: Color, size: Dp = 22.dp) {
 
 private fun greeting(h: Int) = when (h) { in 5..11 -> "Good morning"; in 12..17 -> "Good afternoon"; else -> "Good evening" }
 
-/** Design D: the Aevora home page (the side menu or taskbar is drawn around every page by the app). */
+/** Design D: the Novrin home page (the side menu or taskbar is drawn around every page by the app). */
 @Composable
 fun AevoraHome(
     vm: LauncherViewModel,
@@ -161,7 +161,7 @@ fun AevoraHome(
     }
 }
 
-/** The Aevora side menu, beside every page. page: 0 home, 2 apps, 3 search. */
+/** The Novrin side menu, beside every page. page: 0 home, 2 apps, 3 search. */
 @Composable
 fun SideMenu(page: Int, onHome: () -> Unit, onApps: () -> Unit, onSearch: () -> Unit, onHub: (String) -> Unit, onSettings: () -> Unit) {
     val ctx = LocalContext.current
@@ -390,7 +390,7 @@ fun StandbyScreen(vm: LauncherViewModel, now: LocalDateTime, onExit: () -> Unit)
     androidx.compose.runtime.DisposableEffect(Unit) { Glass.night = false; onDispose { Glass.night = false } }
     Box(Modifier.fillMaxSize().clickable(interactionSource = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
         indication = null) { onExit() }) {
-        // Layer 1: the Aevora wave. Layer 2: a soft shade so the clock always reads clearly.
+        // Layer 1: the Novrin wave. Layer 2: a soft shade so the clock always reads clearly.
         GlassWallpaper()
         Box(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.horizontalGradient(
             listOf(shade.copy(alpha = 0.62f), shade.copy(alpha = 0.25f), shade.copy(alpha = 0.10f)))))

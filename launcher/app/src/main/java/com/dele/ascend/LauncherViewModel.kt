@@ -162,7 +162,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
     private val popupGrids = androidx.compose.runtime.mutableStateMapOf<String, Boolean>()
     fun popupGrid(id: String): Boolean = popupGrids.getOrPut(id) { prefs.popupGrid(id) }
     fun setPopupGrid(id: String, grid: Boolean) { popupGrids[id] = grid; prefs.setPopupGrid(id, grid) }
-    // ── Aevora glass, day/night and standby ──
+    // ── Novrin glass, day/night and standby ──
     var glass by mutableStateOf(prefs.glass.also { com.dele.ascend.ui.Glass.on = it })
     var autoDark by mutableStateOf(prefs.autoDark)
     var standby by mutableStateOf(prefs.standby)
@@ -194,7 +194,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
         private set
     var phoneWallsScanning by mutableStateOf(false)
         private set
-    /** Goes up every time you come back to Aevora, so status lines re-check permissions. */
+    /** Goes up every time you come back to Novrin, so status lines re-check permissions. */
     var resumeCount by mutableIntStateOf(0)
         private set
     private var iconStamp: Long? = null
@@ -207,11 +207,11 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
         WallpaperManager.getInstance(getApplication()).getWallpaperId(WallpaperManager.FLAG_SYSTEM)
     }.getOrDefault(-1)
 
-    /** Remember the current phone wallpaper so a wallpaper Aevora sets itself doesn't count as a change. */
+    /** Remember the current phone wallpaper so a wallpaper Novrin sets itself doesn't count as a change. */
     private fun notePhoneWallpaper() { prefs.lastWallId = phoneWallpaperId() }
 
     /**
-     * When you apply a wallpaper in the Themes / Wallpaper app, Aevora switches to showing it
+     * When you apply a wallpaper in the Themes / Wallpaper app, Novrin switches to showing it
      * (instead of keeping its own artwork on top of it).
      */
     fun checkPhoneWallpaperChanged() {
@@ -505,7 +505,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
     // ── Quests, XP and levels ────────────────────────────────────
 
     private fun gainXp(amount: Int, message: String) {
-        // Aevora edition: no levels or XP on screen, just the kind message.
+        // Novrin edition: no levels or XP on screen, just the kind message.
         xp += amount
         prefs.xp = xp
         systemMessage = message
@@ -733,7 +733,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
     fun toggleEdgePanel() {
         val ctx = getApplication<Application>()
         if (!edgePanel && !EdgePanelService.allowed(ctx)) {
-            systemMessage = "Allow “Display over other apps” for Aevora, then switch this on again."
+            systemMessage = "Allow “Display over other apps” for Novrin, then switch this on again."
             EdgePanelService.askPermission(ctx)
             return
         }
@@ -768,7 +768,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
         val ib = Splitter.launchIntentFor(ctx, b.key) ?: return
         prefs.bumpUsage(a.key); prefs.bumpUsage(b.key)
         if (!Splitter.pair(ctx, ia, ib)) {
-            systemMessage = "Tip: switch on “Aevora screen lock” in Accessibility so Aevora can split the screen for you."
+            systemMessage = "Tip: switch on “Novrin screen lock” in Accessibility so Novrin can split the screen for you."
         }
     }
 
@@ -844,7 +844,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
         setTheme("custom")
     }
 
-    /** Matches Aevora's colours to the phone's current wallpaper, like Poco Launcher does. */
+    /** Matches Novrin's colours to the phone's current wallpaper, like Poco Launcher does. */
     fun matchPhoneTheme(light: Boolean, quiet: Boolean = false) {
         val (a, b) = HyperTheme.wallpaperColours(getApplication()) ?: run {
             if (!quiet) systemMessage = "Couldn't read the phone's wallpaper colours."
@@ -881,7 +881,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Copies phone wallpapers into Aevora's own wallpaper list. */
+    /** Copies phone wallpapers into Novrin's own wallpaper list. */
     fun addWallpaperFiles(files: List<File>) {
         val ctx = getApplication<Application>()
         viewModelScope.launch {
@@ -955,7 +955,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
     fun setIconGap(v: Int) { Sys.iconGap = v; prefs.iconGap = v }
     fun pickIconPack(pkg: String) {
         if (pkg == HyperTheme.ICONS_ID && HyperTheme.iconFile() == null) {
-            systemMessage = "This phone keeps its theme icons private, so Aevora can't borrow them. Icon styles and Play Store icon packs still work."
+            systemMessage = "This phone keeps its theme icons private, so Novrin can't borrow them. Icon styles and Play Store icon packs still work."
             return
         }
         iconPack = pkg; prefs.iconPack = pkg

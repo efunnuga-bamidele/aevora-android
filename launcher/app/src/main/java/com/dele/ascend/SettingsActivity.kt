@@ -25,7 +25,7 @@ import com.dele.ascend.ui.SettingsScreen
 import com.dele.ascend.ui.Sys
 
 /**
- * Aevora Settings in its own window: it stays in recent apps and keeps its place until you close it,
+ * Novrin Settings in its own window: it stays in recent apps and keeps its place until you close it,
  * like the tablet's own Settings. It shares the launcher's live state, so changes apply at once.
  */
 class SettingsActivity : ComponentActivity() {

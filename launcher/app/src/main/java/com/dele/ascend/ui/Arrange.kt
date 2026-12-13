@@ -214,10 +214,10 @@ fun LockSetupDialog(vm: LauncherViewModel, onDismiss: () -> Unit) {
         title = { Text("Allow double-tap to lock", color = Sys.Text, fontFamily = Sys.Mono, fontSize = 18.sp, fontWeight = FontWeight.Bold) },
         text = {
             Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Android needs one permission before Aevora can lock the screen. Choose either:", color = Sys.Text, fontSize = 14.sp)
+                Text("Android needs one permission before Novrin can lock the screen. Choose either:", color = Sys.Text, fontSize = 14.sp)
                 Text("1 · Accessibility switch (best)", color = Sys.Cyan, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                 Text("Locks like the power button, so fingerprint and face unlock keep working.\n" +
-                    "• Tap “Open Accessibility” and turn on “Aevora screen lock”.\n" +
+                    "• Tap “Open Accessibility” and turn on “Novrin screen lock”.\n" +
                     "• If HyperOS says “Restricted setting”, tap “App info”, then ⋮ at the top right › “Allow restricted settings”, and try again.",
                     color = Sys.Text, fontSize = 13.sp)
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -252,9 +252,9 @@ fun PhoneWallpapersDialog(vm: LauncherViewModel, onDismiss: () -> Unit) {
             when {
                 vm.phoneWallsScanning -> Text("Looking for the phone's wallpapers…", color = Sys.Dim, fontSize = 14.sp)
                 walls.isEmpty() -> Text(
-                    "This phone keeps its built-in wallpapers private, so Aevora can't list them.\n\n" +
+                    "This phone keeps its built-in wallpapers private, so Novrin can't list them.\n\n" +
                         "You can still use them: choose a wallpaper in the Themes app, then pick “Phone wallpaper” as the background here — " +
-                        "Aevora shows it and can match its colours.", color = Sys.Text, fontSize = 14.sp)
+                        "Novrin shows it and can match its colours.", color = Sys.Text, fontSize = 14.sp)
                 else -> Column {
                     Text("${walls.size} found. Tap to choose.", color = Sys.Dim, fontSize = 12.sp)
                     Spacer(Modifier.height(8.dp))
@@ -274,7 +274,7 @@ fun PhoneWallpapersDialog(vm: LauncherViewModel, onDismiss: () -> Unit) {
         },
         confirmButton = {
             TextButton(enabled = picks.isNotEmpty(), onClick = { vm.addWallpaperFiles(picks.map { walls[it].file }); onDismiss() }) {
-                Text("Use in Aevora${if (picks.isEmpty()) "" else " (${picks.size})"}", color = if (picks.isEmpty()) Sys.Dim else Sys.Cyan)
+                Text("Use in Novrin${if (picks.isEmpty()) "" else " (${picks.size})"}", color = if (picks.isEmpty()) Sys.Dim else Sys.Cyan)
             }
         },
         dismissButton = {

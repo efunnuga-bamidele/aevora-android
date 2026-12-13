@@ -46,12 +46,12 @@ open class WebToolActivity : ComponentActivity() {
         }
         pending?.onReceiveValue(picked); pending = null
     }
-    /** Where a camera photo is written (Pictures/Aevora Site Notes), so it is also kept in your gallery. */
+    /** Where a camera photo is written (Pictures/Novrin Site Notes), so it is also kept in your gallery. */
     private fun cameraUri(): android.net.Uri? = runCatching {
         val v = android.content.ContentValues().apply {
             put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, "site-" + System.currentTimeMillis() + ".jpg")
             put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "image/jpeg")
-            put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, android.os.Environment.DIRECTORY_PICTURES + "/Aevora Site Notes")
+            put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, android.os.Environment.DIRECTORY_PICTURES + "/Novrin Site Notes")
         }
         contentResolver.insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v)
     }.getOrNull().also { photoOut = it }

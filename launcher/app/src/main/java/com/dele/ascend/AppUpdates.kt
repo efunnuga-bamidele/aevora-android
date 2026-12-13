@@ -13,17 +13,17 @@ import java.io.File
 
 /**
  * Installs new builds of your own apps without the laptop: drop the .apk files into a folder on the
- * tablet (for example Download, from email, Drive or a USB copy), and Aevora finds the newer ones.
+ * tablet (for example Download, from email, Drive or a USB copy), and Novrin finds the newer ones.
  * Android always asks you to confirm each install, and only builds signed with the same key are accepted.
  */
 object AppUpdates {
-    /** The apps Aevora looks after. */
+    /** The apps Novrin looks after. */
     val OWN = mapOf(
-        "org.aevora.home" to "Aevora",
-        "org.aevora.pocket" to "Aevora ECHO",
+        "org.aevora.home" to "Novrin",
+        "org.aevora.pocket" to "ECHO",
     )
     /** Any app whose package starts with one of these also counts as yours. */
-    private val OWN_PREFIXES = listOf("org.aevora.", "com.dele.")
+    private val OWN_PREFIXES = listOf("org.aevora.", "org.novrin.", "com.dele.")
 
     data class Found(val pkg: String, val name: String, val version: String, val code: Long, val installedCode: Long, val file: File)
 
@@ -85,7 +85,7 @@ object AppUpdates {
     /** Hands the file to Android's installer; Android shows its own confirmation. */
     fun install(ctx: Context, f: Found) {
         if (Build.VERSION.SDK_INT >= 26 && !ctx.packageManager.canRequestPackageInstalls()) {
-            Toast.makeText(ctx, "Allow Aevora to install apps, then tap Install again.", Toast.LENGTH_LONG).show()
+            Toast.makeText(ctx, "Allow Novrin to install apps, then tap Install again.", Toast.LENGTH_LONG).show()
             runCatching {
                 ctx.startActivity(Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${ctx.packageName}"))
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

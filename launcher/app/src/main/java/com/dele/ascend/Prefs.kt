@@ -3,7 +3,7 @@ package com.dele.ascend
 import android.content.Context
 import com.dele.ascend.ui.Themes
 
-/** Everything Aevora remembers lives on the phone, in private app storage. */
+/** Everything Novrin remembers lives on the phone, in private app storage. */
 class Prefs(context: Context) {
     private val sp = context.getSharedPreferences("ascend", Context.MODE_PRIVATE)
 
@@ -29,7 +29,7 @@ class Prefs(context: Context) {
                 sp.edit().putString("homeLayout", if (style == "TAB" || style == "FLUENT") "TAB" else "AEVORA").apply()
             }
         }
-        // Aevora glass (light by day, dark glass at night) with the new home: applied once.
+        // Novrin glass (light by day, dark glass at night) with the new home: applied once.
         if (!sp.getBoolean("aevoraGlassApplied", false)) {
             sp.edit()
                 .putBoolean("aevoraApplied", true).putBoolean("duskApplied", true).putBoolean("commandApplied", true)
@@ -38,7 +38,7 @@ class Prefs(context: Context) {
                 .putBoolean("followPhone", false).putBoolean("aevoraGlassApplied", true)
                 .apply()
         }
-        // Aevora tablet edition: signature look on first run.
+        // Novrin tablet edition: signature look on first run.
         if (!sp.getBoolean("aevoraApplied", false)) {
             sp.edit()
                 .putBoolean("duskApplied", true).putBoolean("commandApplied", true)
@@ -167,7 +167,7 @@ class Prefs(context: Context) {
         get() = sp.getInt("iconGap", 7)
         set(v) = sp.edit().putInt("iconGap", v).apply()
 
-    /** Package of the chosen icon pack, or "" for Aevora's own icon styles. */
+    /** Package of the chosen icon pack, or "" for Novrin's own icon styles. */
     var iconPack: String
         get() = str("iconPack", "")
         set(v) = put("iconPack", v)
@@ -226,7 +226,7 @@ class Prefs(context: Context) {
         get() = lines("folders")
         set(v) = putLines("folders", v)
 
-    /** The folder you chose for an app, or null to let Aevora decide. */
+    /** The folder you chose for an app, or null to let Novrin decide. */
     fun folderOverride(pkg: String): String? {
         val v = sp.getString("g_$pkg", null) ?: return null
         // Older versions stored the built-in group's code name.
@@ -276,12 +276,12 @@ class Prefs(context: Context) {
         get() = lines("homeExtra")
         set(v) = putLines("homeExtra", v)
 
-    /** Keep Aevora's colours matched to the phone's wallpaper. */
+    /** Keep Novrin's colours matched to the phone's wallpaper. */
     /** Each pop-up remembers whether it shows a list or a grid. */
     fun popupGrid(id: String): Boolean = sp.getBoolean("popupGrid_$id", false)
     fun setPopupGrid(id: String, grid: Boolean) = sp.edit().putBoolean("popupGrid_$id", grid).apply()
 
-    /** Frosted glass panels (Aevora default) or plain solid ones. */
+    /** Frosted glass panels (Novrin default) or plain solid ones. */
     var glass: Boolean
         get() = sp.getBoolean("glass", true)
         set(v) = sp.edit().putBoolean("glass", v).apply()
@@ -338,7 +338,7 @@ class Prefs(context: Context) {
         get() = lines("splitPairs")
         set(v) = putLines("splitPairs", v)
 
-    /** Phone style preset (Aevora, IOS, ONEUI, PIXEL, MAGIC, HYPER). */
+    /** Phone style preset (Novrin, IOS, ONEUI, PIXEL, MAGIC, HYPER). */
     var osStyle: String
         get() = str("osStyle", "Aevora")
         set(v) = put("osStyle", v)

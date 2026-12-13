@@ -19,16 +19,16 @@ import javax.crypto.spec.PBEKeySpec
 import javax.crypto.spec.SecretKeySpec
 
 /**
- * Backup and restore of your Aevora setup: the launcher's settings, layout and My Home devices.
+ * Backup and restore of your Novrin setup: the launcher's settings, layout and My Home devices.
  *
  * Sign-ins (Amazon cookie, Tapo and Smart Life keys) only go into a backup locked with a password you
  * choose, so a backup file lying in Documents never gives anyone your accounts.
- * The automatic backup (Documents/Aevora) leaves sign-ins out.
+ * The automatic backup (Documents/Novrin) leaves sign-ins out.
  */
 object Backup {
     private const val FORMAT = 1
     private const val ITER = 120_000
-    private const val AUTO_NAME = "Aevora-auto-backup.json"
+    private const val AUTO_NAME = "Novrin-auto-backup.json"
     private const val AUTO_EVERY_MS = 20L * 3_600_000
 
     class NeedsPassword : Exception("This backup is locked. Type its password.")
@@ -75,7 +75,7 @@ object Backup {
     /** Reads a backup file's text back into JSON. Throws [NeedsPassword] for a locked file without one. */
     fun decode(text: String, password: String?): JSONObject {
         val o = JSONObject(text)
-        require(o.has("aevoraBackup")) { "That file isn't an Aevora backup." }
+        require(o.has("aevoraBackup")) { "That file isn't an Novrin backup." }
         if (!o.optBoolean("locked")) return o
         if (password.isNullOrEmpty()) throw NeedsPassword()
         fun b(k: String) = Base64.decode(o.getString(k), Base64.NO_WRAP)
@@ -111,7 +111,7 @@ object Backup {
         val devices = if (home != null) SmartHome.restoreSetup(ctx, home) else 0
         val when_ = SimpleDateFormat("d MMM yyyy, HH:mm", Locale.UK).format(Date(json.optLong("created")))
         return buildString {
-            append("Restored your Aevora setup from $when_")
+            append("Restored your Novrin setup from $when_")
             if (devices > 0) append(" with $devices My Home devices")
             if (!json.optBoolean("signIns")) append(". Sign-ins weren't in this backup, so add them again in My Home › Settings")
             append(".")
@@ -125,11 +125,11 @@ object Backup {
     fun read(ctx: Context, uri: Uri): String =
         ctx.contentResolver.openInputStream(uri)?.use { it.bufferedReader().readText() } ?: error("Couldn't open the file.")
 
-    fun suggestedName(): String = "Aevora-backup-" + SimpleDateFormat("yyyy-MM-dd", Locale.UK).format(Date()) + ".json"
+    fun suggestedName(): String = "Novrin-backup-" + SimpleDateFormat("yyyy-MM-dd", Locale.UK).format(Date()) + ".json"
 
     /**
-     * Keeps Documents/Aevora/Aevora-auto-backup.json up to date (at most once every 20 hours).
-     * Survives uninstalling Aevora; restore it from Settings › Home › Backup & restore.
+     * Keeps Documents/Novrin/Novrin-auto-backup.json up to date (at most once every 20 hours).
+     * Survives uninstalling Novrin; restore it from Settings › Home › Backup & restore.
      */
     fun autoBackup(ctx: Context, force: Boolean = false) {
         val sp = ctx.getSharedPreferences("aevora-backup", Context.MODE_PRIVATE)
@@ -139,7 +139,7 @@ object Backup {
             val text = encode(snapshot(ctx, withSignIns = false), null)
             val cr = ctx.contentResolver
             val files = MediaStore.Files.getContentUri("external")
-            val dir = Environment.DIRECTORY_DOCUMENTS + "/Aevora/"
+            val dir = Environment.DIRECTORY_DOCUMENTS + "/Novrin/"
             var uri: Uri? = sp.getString("autoUri", null)?.let(Uri::parse)
             if (uri != null && runCatching { cr.openOutputStream(uri!!, "wt")?.use { it.write(text.toByteArray()) } != null }.getOrDefault(false)) {
                 // updated in place
@@ -161,7 +161,7 @@ object Backup {
     fun lastAuto(ctx: Context): Long = ctx.getSharedPreferences("aevora-backup", Context.MODE_PRIVATE).getLong("autoAt", 0)
 }
 
-/** Starts Aevora afresh (used after a restore so every screen reloads the restored settings). */
+/** Starts Novrin afresh (used after a restore so every screen reloads the restored settings). */
 fun restartLauncher(ctx: Context) {
     val i = android.content.Intent(ctx, MainActivity::class.java)
         .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK)

@@ -15,7 +15,7 @@ import android.widget.TextView
 import com.dele.ascend.ui.Sys
 
 /**
- * Aevora's own floating windows: a tool opens as a card you drag by its title bar, over whatever is behind it
+ * Novrin's own floating windows: a tool opens as a card you drag by its title bar, over whatever is behind it
  * (touches outside the card still reach the app underneath). Works on any firmware, no system support needed.
  */
 object FloatWin {

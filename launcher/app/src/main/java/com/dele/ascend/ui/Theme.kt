@@ -44,7 +44,7 @@ private fun one(hex: Long): Pair<Color, Color> {
 }
 
 private const val PHONE = "Phone styles"
-private const val GLASS = "Aevora Glass"
+private const val GLASS = "Novrin Glass"
 private const val PRO = "Professional"
 private const val CODE = "Code editors"
 private const val ANIME = "Anime style"
@@ -54,11 +54,11 @@ object Themes {
     const val DEFAULT_ID = "dusk"
 
     val all = listOf(
-        // ── Aevora signature (default) ──
-        AscendTheme("aevora_dark", "Aevora Night", c(0x0A0C12), c(0x161A24), c(0x8AB4FF), c(0xC7A8FF), c(0xF4F6FB), c(0x9AA3B5),
+        // ── Novrin signature (default) ──
+        AscendTheme("aevora_dark", "Novrin Night", c(0x0A0C12), c(0x161A24), c(0x8AB4FF), c(0xC7A8FF), c(0xF4F6FB), c(0x9AA3B5),
             listOf(g(0x8AB4FF, 0x4C7BE8), g(0x7FDBCA, 0x3AA68F), g(0xFFC98A, 0xE0913A), g(0xFF9AA8, 0xD9566B), g(0xC7A8FF, 0x8B63E0)),
             pro = true, group = PHONE, art = 8),
-        AscendTheme("aevora_light", "Aevora Day", c(0xF2F4F8), c(0xFFFFFF), c(0x3D6BFF), c(0x8B5CF6), c(0x0E1220), c(0x5E6678),
+        AscendTheme("aevora_light", "Novrin Day", c(0xF2F4F8), c(0xFFFFFF), c(0x3D6BFF), c(0x8B5CF6), c(0x0E1220), c(0x5E6678),
             listOf(g(0x6E93FF, 0x3D6BFF), g(0x45C9A8, 0x1E9478), g(0xFFB45C, 0xE58A1F), g(0xFF7A8C, 0xDB3F57), g(0xA98BFF, 0x7048E8)),
             light = true, pro = true, group = PHONE, art = 4),
         // ── iPad, Lenovo Tab and Surface inspired ──
@@ -105,7 +105,7 @@ object Themes {
         AscendTheme("hyper_light", "Xiaomi Hyper Light", c(0xF6F7F9), c(0xFFFFFF), c(0xFF6900), c(0x3482FF), c(0x111317), c(0x6B7280),
             listOf(g(0xFF8A3D, 0xE05A00), g(0x5C9BFF, 0x2766E0), g(0x4FD18B, 0x23995A), g(0xB98CFF, 0x7D52E0), g(0xFFC845, 0xE09A12)),
             light = true, pro = true, group = PHONE, art = 4),
-        // ── Aevora Glass (command-centre looks) ──
+        // ── Novrin Glass (command-centre looks) ──
         AscendTheme("midnight_glass", "Midnight Glass", c(0x060B16), c(0x142037), c(0x4E9BFF), c(0x8FD3FF), c(0xF2F6FF), c(0x9AA9C2),
             listOf(g(0x5AA2FF, 0x2457B8), g(0x7FD3FF, 0x2C7FB8), g(0x8F7BFF, 0x4B3DB8), g(0x47D1A0, 0x1E8A64), g(0xF0B65A, 0xB87A1E)),
             pro = true, group = GLASS, art = 8),
@@ -247,7 +247,7 @@ object Sys {
     var font by mutableStateOf("THEME")
     /** Show app names under icons. */
     var labels by mutableStateOf(true)
-    /** The phone style preset in use: Aevora, IOS, ONEUI, PIXEL, MAGIC or HYPER. */
+    /** The phone style preset in use: Novrin, IOS, ONEUI, PIXEL, MAGIC or HYPER. */
     var style by mutableStateOf("Aevora")
 
     /** Screen width in dp, kept up to date by the home screen (phones ~400, tablets 700–1300). */
@@ -255,11 +255,11 @@ object Sys {
     var heightDp by mutableIntStateOf(800)
     /** True on a tablet or an unfolded screen. */
     val wide: Boolean get() = widthDp >= 700
-    /** A phone-sized screen: the Aevora look folds into one column with a bottom bar. */
+    /** A phone-sized screen: the Novrin look folds into one column with a bottom bar. */
     val compact: Boolean get() = widthDp < 600
     /** A tablet held sideways: the home screen splits into two panes. */
     val landscape: Boolean get() = wide && widthDp > heightDp
-    /** The Aevora look (side menu or taskbar) is on: pages get the full width beside the menu. */
+    /** The Novrin look (side menu or taskbar) is on: pages get the full width beside the menu. */
     var desk by mutableStateOf(false)
     /** Width the home content gets (the right pane when split, or beside the side menu). */
     val contentWidthDp: Int get() = if (desk) (if (compact) widthDp else widthDp - 140) else if (landscape) (widthDp * 0.56f).toInt() else widthDp

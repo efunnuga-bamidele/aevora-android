@@ -46,7 +46,7 @@ class MainActivity : ComponentActivity() {
             requestLocation = { runCatching { locationRequest.launch(Manifest.permission.ACCESS_COARSE_LOCATION) } },
         )
         SettingsActivity.shared = vm
-        // Android 13+: Aevora's own notices (edge panel, backups, app updates) need this. Asked once.
+        // Android 13+: Novrin's own notices (edge panel, backups, app updates) need this. Asked once.
         if (android.os.Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
             val p = getSharedPreferences("aevora-perms", MODE_PRIVATE)
@@ -55,7 +55,7 @@ class MainActivity : ComponentActivity() {
                 runCatching { notificationRequest.launch(Manifest.permission.POST_NOTIFICATIONS) }
             }
         }
-        SmartHome.startSampler(this) // My Home keeps logging readings while Aevora runs
+        SmartHome.startSampler(this) // My Home keeps logging readings while Novrin runs
         if (intent?.getBooleanExtra("openSmartHome", false) == true) SmartHome.openRequested = true
         firstRunHint()
         setContent { AscendApp(vm, actions) }
@@ -70,7 +70,7 @@ class MainActivity : ComponentActivity() {
             vm.systemMessage = "New install? Bring back your setup in Settings › Home › Backup & restore."
     }
 
-    /** Home pressed while Aevora is already open: snap back to the first page. */
+    /** Home pressed while Novrin is already open: snap back to the first page. */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         if (intent.getBooleanExtra("openSmartHome", false)) SmartHome.openRequested = true else vm.homeSignal++
@@ -101,7 +101,7 @@ class MainActivity : ComponentActivity() {
         return rm.isRoleHeld(RoleManager.ROLE_HOME)
     }
 
-    /** Ask Android to make Aevora the default home screen (survives reboots). */
+    /** Ask Android to make Novrin the default home screen (survives reboots). */
     private fun requestHomeRole() {
         val rm = getSystemService(RoleManager::class.java)
         if (rm != null && rm.isRoleAvailable(RoleManager.ROLE_HOME) && !rm.isRoleHeld(RoleManager.ROLE_HOME)) {

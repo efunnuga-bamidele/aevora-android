@@ -7,7 +7,7 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 
-/** Field extras: QR/barcode scanner, Dele's Flange Torque app and the Aevora Hub agent, found by name. */
+/** Field extras: QR/barcode scanner, Dele's Flange Torque app and the Novrin Hub agent, found by name. */
 object FieldApps {
     /** Scans a QR code or barcode with Google's scanner; links open, anything else is copied. */
     fun scan(ctx: Context) {

@@ -94,11 +94,11 @@
             </intent-filter>
         </activity>
 
-        <!-- Aevora Settings: its own window that stays in recent apps -->
+        <!-- Novrin Settings: its own window that stays in recent apps -->
         <activity
             android:name=".SettingsActivity"
             android:exported="false"
-            android:label="Aevora Settings"
+            android:label="Novrin Settings"
             android:launchMode="singleTask"
             android:taskAffinity="org.aevora.home.settings"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|density"
@@ -119,7 +119,7 @@
         <service
             android:name=".AevoraNotifications"
             android:exported="true"
-            android:label="Aevora quick panel"
+            android:label="Novrin quick panel"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
@@ -143,7 +143,7 @@
         <activity
             android:name=".ToolActivity"
             android:exported="false"
-            android:label="Aevora Tools"
+            android:label="Novrin Tools"
             android:resizeableActivity="true"
             android:taskAffinity="com.dele.ascend.tools"
             android:theme="@style/Theme.Ascend.Tool"
@@ -152,7 +152,7 @@
         <activity
             android:name=".FloatingToolActivity"
             android:exported="false"
-            android:label="Aevora Tools"
+            android:label="Novrin Tools"
             android:excludeFromRecents="true"
             android:taskAffinity="com.dele.ascend.float"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
