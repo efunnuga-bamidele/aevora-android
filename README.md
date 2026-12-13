@@ -26,4 +26,4 @@ ECHO's build script (`echo/android/build.py`) was written for the old Windows la
 - ECHO source from the private `aevora` repository, branch `codex/echo-routine-fix` (5 Dec 2026), folder `Mobile/AI Model`.
 
 ## Name
-The system was renamed from Aevora to **Novrin** on 13 Dec 2026 (Novrin OS, by BJTM Technologies). Everything you see now says Novrin. The Android package names (`org.aevora.home`, `org.aevora.pocket`), the repository name and the secret names still say aevora on purpose: changing a package name makes Android treat it as a different app, so it would need another uninstall and would break updates.
+The system was renamed from Aevora to **Novrin** on 13 Dec 2026 (Novrin OS, by BJTM Technologies). Everything you see now says Novrin. The Android package names (`org.aevora.home`, `org.aevora.pocket`), the secret names still say aevora on purpose: changing a package name makes Android treat it as a different app, so it would need another uninstall and would break updates.
